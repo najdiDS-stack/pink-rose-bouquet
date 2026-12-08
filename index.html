@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Roses For You 🌷</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff0f5, #ffd6e7, #fff5f8);
+  font-family: Georgia, serif;
+}
+
+.container {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #d86b96;
+  font-size: 30px;
+  animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+  color: #bd7290;
+  letter-spacing: 2px;
+}
+
+.bouquet {
+  position: relative;
+  width: 340px;
+  height: 380px;
+  margin: 10px auto;
+}
+
+/* Flowers */
+
+.rose {
+  position: absolute;
+  width: 85px;
+  height: 85px;
+  z-index: 3;
+  animation: appear 1.5s ease-out backwards;
+}
+
+.rose:nth-child(1) {
+  left: 25px;
+  top: 80px;
+}
+
+.rose:nth-child(2) {
+  left: 125px;
+  top: 15px;
+  animation-delay: .3s;
+}
+
+.rose:nth-child(3) {
+  left: 225px;
+  top: 80px;
+  animation-delay: .6s;
+}
+
+.rose:nth-child(4) {
+  left: 75px;
+  top: 145px;
+  animation-delay: .9s;
+}
+
+.rose:nth-child(5) {
+  left: 175px;
+  top: 145px;
+  animation-delay: 1.2s;
+}
+
+.petals {
+  position: absolute;
+  inset: 0;
+  animation: sway 3s ease-in-out infinite;
+}
+
+.petal {
+  position: absolute;
+  width: 35px;
+  height: 46px;
+  left: 25px;
+  top: 0;
+  transform-origin: 17px 42px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 35% 25%,
+    #fffafd, #ffc1d9 55%, #ed82ac);
+  box-shadow: 0 2px 7px #d77b9a55;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(60deg); }
+.petal:nth-child(3) { transform: rotate(120deg); }
+.petal:nth-child(4) { transform: rotate(180deg); }
+.petal:nth-child(5) { transform: rotate(240deg); }
+.petal:nth-child(6) { transform: rotate(300deg); }
+
+.center {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  left: 30px;
+  top: 30px;
+  background: radial-gradient(circle, #ffe6a8, #df8ca9);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* Green stems */
+
+.stem {
+  position: absolute;
+  width: 5px;
+  height: 155px;
+  top: 170px;
+  left: 50%;
+  background: #729b73;
+  border-radius: 10px;
+  transform-origin: top;
+  z-index: 1;
+}
+
+.stem:nth-child(6) { transform: rotate(-22deg); }
+.stem:nth-child(7) { transform: rotate(-11deg); }
+.stem:nth-child(8) { transform: rotate(0deg); }
+.stem:nth-child(9) { transform: rotate(11deg); }
+.stem:nth-child(10) { transform: rotate(22deg); }
+
+/* Leaves */
+
+.leaf {
+  position: absolute;
+  width: 35px;
+  height: 18px;
+  background: #8bb88b;
+  border-radius: 100% 0 100% 0;
+  z-index: 2;
+}
+
+.leaf.one {
+  left: 100px;
+  top: 235px;
+  transform: rotate(15deg);
+}
+
+.leaf.two {
+  left: 205px;
+  top: 235px;
+  transform: rotate(165deg);
+}
+
+/* Pink wrapper */
+
+.wrapper {
+  position: absolute;
+  top: 220px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 145px;
+  background: linear-gradient(120deg,
+    #f8b8d0, #ffe1ec, #f3a5c2);
+  clip-path: polygon(0 0, 100% 0, 72% 100%, 28% 100%);
+  z-index: 4;
+  filter: drop-shadow(0 5px 5px #cc7595);
+}
+
+.wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    transparent 48%, #ffffff55 50%, transparent 53%);
+}
+
+/* Ribbon */
+
+.ribbon {
+  position: absolute;
+  top: 320px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65px;
+  height: 35px;
+  z-index: 5;
+}
+
+.ribbon::before,
+.ribbon::after {
+  content: "";
+  position: absolute;
+  width: 32px;
+  height: 25px;
+  border: 5px solid #d45f91;
+  border-radius: 50% 50% 15% 50%;
+}
+
+.ribbon::before { left: -20px; }
+
+.ribbon::after {
+  right: -20px;
+  transform: scaleX(-1);
+}
+
+.ribbon span {
+  position: absolute;
+  left: 20px;
+  top: 5px;
+  width: 20px;
+  height: 20px;
+  background: #d45f91;
+  border-radius: 50%;
+}
+
+/* Floating hearts */
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #e77da5;
+  font-size: 23px;
+  animation: float 7s linear infinite;
+  pointer-events: none;
+}
+
+.message {
+  color: #c35d87;
+  font-size: 20px;
+  margin-top: -5px;
+}
+
+@keyframes appear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #f5b4ce; }
+  to { text-shadow: 0 0 20px #e77fa8; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>A Bouquet For You 💗</h1>
+  <p class="subtitle">Made with love ♡</p>
+
+  <div class="bouquet">
+
+    <!-- Pink roses -->
+
+    <div class="rose">
+      <div class="petals">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="rose">
+      <div class="petals">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="rose">
+      <div class="petals">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="rose">
+      <div class="petals">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <div class="rose">
+      <div class="petals">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="center"></div>
+      </div>
+    </div>
+
+    <!-- Stems -->
+
+    <div class="stem"></div>
+    <div class="stem"></div>
+    <div class="stem"></div>
+    <div class="stem"></div>
+    <div class="stem"></div>
+
+    <div class="leaf one"></div>
+    <div class="leaf two"></div>
+
+    <!-- Wrapping and ribbon -->
+
+    <div class="wrapper"></div>
+    <div class="ribbon"><span></span></div>
+
+  </div>
+
+  <p class="message">
+    You deserve all the flowers 🌸
+  </p>
+
+</div>
+
+<script>
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = ["♡", "♥", "✧", "🌸"][
+    Math.floor(Math.random() * 4)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration =
+    (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
